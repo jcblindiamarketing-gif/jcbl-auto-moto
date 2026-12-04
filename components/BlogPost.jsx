@@ -39,6 +39,8 @@ const BlogPost = ({ post, latestPosts = [] }) => {
     <>
       <Breadcrumb
         title={post.title.rendered.replace(/<[^>]+>/g, "")}
+        isH1
+        trimLength={5}
       />
 
       <div className="container blog-layout">
@@ -55,14 +57,6 @@ const BlogPost = ({ post, latestPosts = [] }) => {
               />
             </div>
           )}
-
-          {/* Title */}
-          <h1
-            className="blog-title"
-            dangerouslySetInnerHTML={{
-              __html: post.title.rendered,
-            }}
-          />
 
           {/* Meta Info */}
           <div className="blog-meta">
