@@ -25,7 +25,7 @@ export default async function Page({
       slug
     )}&_embed&status=publish`,
     {
-      cache: "no-store",
+      next: { revalidate: 600 },
     }
   );
 
@@ -50,12 +50,12 @@ export default async function Page({
     cleanedContent,
   };
 
-let latestPosts: any[] = [];
+let latestPosts: unknown[] = [];
   try {
     const latestRes = await fetch(
       `${WP_API}/wp-json/wp/v2/posts?per_page=3&_embed&status=publish`,
       {
-        cache: "no-store",
+        next: { revalidate: 600 },
       }
     );
 

@@ -22,12 +22,10 @@ useEffect(() => {
   const fetchProducts = async () => {
     try {
       const res = await fetch(
-        "https://api.jcblautomoto.com/wp-json/wp/v2/product?per_page=10&_embed"
+        "/api/wp/wp/v2/product/?per_page=10&_embed"
       );
 
       const data = await res.json();
-
-      console.log("REST API:", data);
 
       // ✅ Filter products WITH image only
       const filtered = data.filter(

@@ -268,7 +268,7 @@ export default function About() {
             <div className="value-card">
               <FaHandsHoldingCircle className="value-icon" />
               <h4>Collaboration</h4>
-              <p>Support &amp; evolve with each other for a better 'shared future'.</p>
+              <p>Support &amp; evolve with each other for a better &apos;shared future&apos;.</p>
             </div>
             <div className="value-card">
               <FaMagnifyingGlass className="value-icon" />

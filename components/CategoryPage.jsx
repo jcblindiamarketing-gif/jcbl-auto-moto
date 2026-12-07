@@ -15,7 +15,7 @@ import {
 import "swiper/css";
 import { usePathname } from "next/navigation";
 import CategorySection from "./CategorySection";
-const API_URL = "https://api.jcblautomoto.com/graphql";
+const API_URL = "/api/graphql/";
 const REQUEST_TIMEOUT = 15000;
 
 // Products and subcategories per page
@@ -645,6 +645,7 @@ const CategoryPage = ({ slug = null }) => {
 
   useEffect(() => {
     if (!effectiveSlug) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- The async fetcher owns the loading state.
       fetchAllCategories();
     }
   }, [effectiveSlug]);
@@ -1068,6 +1069,7 @@ const CategoryPage = ({ slug = null }) => {
     const controller =
       new AbortController();
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset pagination before requesting a new category.
     setProducts([]);
     setCurrentPage(1);
     setCursorStack([null]);

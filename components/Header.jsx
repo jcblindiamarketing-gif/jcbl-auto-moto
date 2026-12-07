@@ -552,6 +552,7 @@ function Header() {
 
     const children = getChildrenForParent(activeParent.id);
 
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Keep the selected child aligned with the active parent.
     setActiveChild(children.length > 0 ? children[0].id : null);
   }, [activeCat]);
 

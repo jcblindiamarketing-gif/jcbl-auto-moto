@@ -76,9 +76,6 @@ function isValidRedirectStatus(
 export async function proxy(request: NextRequest) {
   const pathname = normalizePath(request.nextUrl.pathname);
 
-  console.log("========== PROXY ==========");
-  console.log("REQUEST PATH:", pathname);
-
   if (
     pathname.startsWith("/_next/") ||
     pathname === "/favicon.ico"
@@ -88,8 +85,6 @@ export async function proxy(request: NextRequest) {
 
   // Permanently removed legacy URLs: do not redirect these elsewhere.
   if (noindexPaths.has(pathname)) {
-    console.log(`[LEGACY NOINDEX / 410] ${pathname}`);
-
     return new NextResponse("Gone", {
       status: 410,
       headers: {
@@ -100,24 +95,24 @@ export async function proxy(request: NextRequest) {
     });
   }
 
-  const redirects = await getWordPressRedirects();
+  if (
+    request.headers.get("next-router-prefetch") === "1" ||
+    request.headers.has("next-router-segment-prefetch")
+  ) {
+    return NextResponse.next();
+  }
 
-  console.log("REDIRECT COUNT:", redirects.length);
+  const redirects = await getWordPressRedirects();
 
   const matchedRedirect = redirects.find((redirect) => {
     return normalizePath(redirect.source) === pathname;
   });
 
-  console.log("MATCHED REDIRECT:", matchedRedirect);
-
   if (!matchedRedirect) {
-    console.log("NO MATCH FOUND");
     return NextResponse.next();
   }
 
   if (matchedRedirect.statusCode === 410) {
-    console.log(`[410 GONE] ${pathname}`);
-
     return new NextResponse("Gone", {
       status: 410,
       headers: {
@@ -131,7 +126,6 @@ export async function proxy(request: NextRequest) {
   const target = matchedRedirect.target?.trim();
 
   if (!target) {
-    console.log(`[Redirect] Empty target for ${pathname}`);
     return NextResponse.next();
   }
 
@@ -152,10 +146,6 @@ export async function proxy(request: NextRequest) {
   )
     ? matchedRedirect.statusCode
     : 301;
-
-  console.log(
-    `[Redirect ${statusCode}] ${pathname} -> ${destination.href}`
-  );
 
   return NextResponse.redirect(destination, statusCode);
 }

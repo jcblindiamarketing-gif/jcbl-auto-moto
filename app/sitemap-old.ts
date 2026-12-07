@@ -3,6 +3,28 @@ import { MetadataRoute } from "next";
 const API_URL = "https://api.jcblautomoto.com/graphql";
 const SITE_URL = "https://www.jcblautomoto.com";
 
+type SitemapPage = {
+  uri?: string;
+  modified?: string;
+};
+
+type SitemapProduct = {
+  slug: string;
+};
+
+type SitemapCategory = {
+  slug: string;
+};
+
+type SitemapQueryResponse = {
+  errors?: unknown;
+  data: {
+    pages?: { nodes?: SitemapPage[] };
+    products?: { nodes?: SitemapProduct[] };
+    productCategories?: { nodes?: SitemapCategory[] };
+  };
+};
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const res = await fetch(API_URL, {
     method: "POST",
@@ -36,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     next: { revalidate: 3600 },
   });
 
-const json = await res.json();
+const json = (await res.json()) as SitemapQueryResponse;
 
 console.log(JSON.stringify(json, null, 2));
 
@@ -46,15 +68,18 @@ if (json.errors) {
 console.log(JSON.stringify(json, null, 2));
 
 const pageUrls = (json.data.pages?.nodes ?? [])
-  .filter((page: any) => page.uri)
-  .map((page: any) => ({
+  .filter(
+    (page): page is SitemapPage & { uri: string } =>
+      typeof page.uri === "string"
+  )
+  .map((page) => ({
     url: `${SITE_URL}${page.uri}`,
     lastModified: page.modified,
     changeFrequency: "weekly" as const,
     priority: page.uri === "/" ? 1 : 0.8,
   }));
 
-const productUrls = (json.data.products?.nodes ?? []).map((product: any) => ({
+const productUrls = (json.data.products?.nodes ?? []).map((product) => ({
   url: `${SITE_URL}/product/${product.slug}`,
   lastModified: new Date(),
   changeFrequency: "weekly" as const,
@@ -62,7 +87,7 @@ const productUrls = (json.data.products?.nodes ?? []).map((product: any) => ({
 }));
 
 const categoryUrls = (json.data.productCategories?.nodes ?? []).map(
-  (category: any) => ({
+  (category) => ({
     url: `${SITE_URL}/category/${category.slug}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,

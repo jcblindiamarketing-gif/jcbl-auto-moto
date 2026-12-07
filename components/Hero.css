@@ -39,7 +39,8 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: url("https://www.transparenttextures.com/patterns/dots.png");
+  background-image: radial-gradient(rgba(10, 10, 60, 0.35) 1px, transparent 1.2px);
+  background-size: 8px 8px;
   opacity: 0.3;
   z-index: 0;
 }

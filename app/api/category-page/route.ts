@@ -21,7 +21,7 @@
         },
         body: JSON.stringify(body),
         signal: controller.signal,
-        cache: "no-store",
+        next: { revalidate: 600 },
         });
 
         const text = await response.text();

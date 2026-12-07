@@ -43,12 +43,12 @@ const SearchBar = () => {
 
  const [productsRes, categoriesRes] = await Promise.all([
   fetch(
-    `https://api.jcblautomoto.com/wp-json/jcbl/v1/search?keyword=${encodeURIComponent(
+    `/api/wp/jcbl/v1/search/?keyword=${encodeURIComponent(
       value
     )}`
   ),
   fetch(
-    `https://api.jcblautomoto.com/wp-json/wp/v2/product_cat?search=${encodeURIComponent(
+    `/api/wp/wp/v2/product_cat/?search=${encodeURIComponent(
       value
     )}&per_page=20`
   ),

@@ -11,10 +11,27 @@ const EMPTY_SEO = {
 
 type SEOData = typeof EMPTY_SEO;
 
+type PageSEOQueryResponse = {
+  data?: {
+    page?: {
+      seo?: {
+        title?: string;
+        metaDesc?: string;
+        canonical?: string;
+        opengraphTitle?: string;
+        opengraphDescription?: string;
+        opengraphImage?: {
+          sourceUrl?: string;
+        };
+      };
+    };
+  };
+};
+
 async function safeJsonResponse(
   response: Response,
   label = "GraphQL SEO request"
-): Promise<any | null> {
+): Promise<PageSEOQueryResponse | null> {
   const rawText = await response.text();
   const text = rawText.trim();
 
@@ -35,7 +52,7 @@ async function safeJsonResponse(
   }
 
   try {
-    return JSON.parse(text);
+    return JSON.parse(text) as PageSEOQueryResponse;
   } catch (error) {
     console.error(`${label} JSON parse failed:`, error);
     return null;
