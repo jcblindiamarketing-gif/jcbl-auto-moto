@@ -1,6 +1,11 @@
 .hero {
   padding: 160px 0 60px 0;
- background: url("/images/hero-bg-dotted-img.png") no-repeat center center;  background-size: cover;
+  background-image:
+    radial-gradient(rgba(10, 10, 60, 0.105) 1px, transparent 1.2px),
+    url("/images/hero-bg-dotted-img.png");
+  background-repeat: repeat, no-repeat;
+  background-position: center, center;
+  background-size: 8px 8px, cover;
   overflow: hidden;
   position: relative;
 }
@@ -32,17 +37,6 @@
 .hero-left {
   width: 40%;
   position: relative;
-}
-
-/* DOTTED BG */
-.hero-left::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(10, 10, 60, 0.35) 1px, transparent 1.2px);
-  background-size: 8px 8px;
-  opacity: 0.3;
-  z-index: 0;
 }
 
 .hero-text {
